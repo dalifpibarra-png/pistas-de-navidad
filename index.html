@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#041d26">
-<title>Mamá, papá: hay algo escondido en la casa</title>
-<meta name="description" content="Aquí están las pistas. Ábranla juntos.">
-<meta property="og:title" content="Mamá, papá: hay algo escondido en la casa">
-<meta property="og:description" content="Aquí están las pistas. Ábranla juntos.">
+<title>Papá: hay algo escondido en la casa</title>
+<meta name="description" content="Aquí están las pistas. Es para ti.">
+<meta property="og:title" content="Papá: hay algo escondido en la casa">
+<meta property="og:description" content="Aquí están las pistas. Es para ti.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dalifpibarra-png.github.io/pistas-de-navidad/">
-<meta property="og:image" content="https://dalifpibarra-png.github.io/pistas-de-navidad/preview.jpg">
+<meta property="og:image" content="https://dalifpibarra-png.github.io/pistas-de-navidad/preview-papa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 9l8 6c3-6 13-7 18 1-5 8-15 7-18 1l-8 6 3-7z' fill='%23f28a2e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +26,7 @@ main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:cente
 #texto.fuera{opacity:0;transform:translateY(10px)}
 h1{font-size:clamp(2.1rem,8.6vw,4rem);line-height:1.12;font-weight:700;text-wrap:balance}
 p{font-size:clamp(1.3rem,5vw,1.75rem);line-height:1.4;margin-top:.7em;text-wrap:balance}
+.tela{width:min(252px,70vw);margin:16px auto 0;border-radius:12px;overflow:hidden;border:3px solid #fdf8ea;box-shadow:0 8px 24px #0226}.tela svg{display:block;width:100%}
 .firma{font-weight:700}
 button{font:inherit;pointer-events:auto;cursor:pointer;border:0}
 #accion{font-size:1.4rem;font-weight:700;min-height:64px;padding:14px 32px;border-radius:32px;background:#ffd27a;color:#3a2203;box-shadow:0 8px 28px #0225;transition:transform .15s,opacity .4s}
@@ -54,27 +55,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 const NEGRO=["#0c0e12","#2d323b","#59616d","#30353f"], NARANJA=["#e2500c","#ff8420","#ffc67d","#ff9a45"];
 const D = {
   // los dos que ya viven en la pecera
-  deCasa: [{tipo:"dorado",t:.85,color:["#e09b12","#ffc93d","#fff0b3","#ffd766"]},{tipo:"dorado",t:.78,color:["#d98c1a","#ffe1ad","#ffffff","#ffcf86"]}],
+  deCasa: [{tipo:"dorado",t:.9,color:["#c96a08","#f7a01c","#ffd35e","#ffb03a"]},{tipo:"cabezon",t:.78,color:["#cfd3d8","#f3f3f1","#ffffff","#ffc48a"]}],
   // titulo, texto, botón
   pistas: [
-    ["Mamá, papá:","Aquí empieza una parte de su regalo de Navidad.","Encender la luz"],
-    ["Sus dos pececitos saben un secreto.","Sigan las aletitas y encuéntrenlo hoy mismo.","Primera pista"],
-    ["Está donde la casa les da la bienvenida a todos.","Pista 1 de 3","Segunda pista"],
-    ["Las visitas se sientan ahí, pero nadie se asoma atrás.","Pista 2 de 3","Última pista"],
-    ["Cárguenlo despacito, que trae vida adentro.","Pista 3 de 3. ¡Vayan a buscar!","¡Ya lo encontramos!"]
+    ["Papá:","Aquí empieza una parte de tu regalo de Navidad.","Encender la luz"],
+    ["Tus dos pececitos saben un secreto.","Sigue las aletitas y encuéntralo hoy mismo.","Primera pista"],
+    ["Empieza por la entrada, cerquita de la escalera.","Pista 1 de 3","Segunda pista"],
+    ["El sillón blanco no sabe nada. Pregúntale al que va vestido así:","Pista 2 de 3","Última pista","tela"],
+    ["Asómate al rincón oscuro, donde el sillón se junta con los cajones negros.","Pista 3 de 3. Cárgalo despacito, que trae vida adentro.","¡Ya lo encontré!"]
   ],
-  ayuda: ["Detrás del sillón de la entrada.","Ahí los está esperando.","¡Ya lo encontramos!"],
-  hallazgo: ["¡Lo encontraron!","Ahora échenlos al agua, uno por uno."],
+  ayuda: ["Es la bolsa negra del piso, entre el sillón y los cajones.","Ábrela con cuidado. ¡No es basura!","¡Ya lo encontré!"],
+  hallazgo: ["¡Lo encontraste!","Ahora échalos al agua, uno por uno."],
   peces: [
     {tipo:"cabezon",t:1.00,color:NEGRO,  dice:"Uno negro, vestido de gala para Navidad."},
     {tipo:"cabezon",t:1.05,color:NARANJA,dice:"Uno naranja, bien cabezón."},
     {tipo:"cabezon",t:.90, color:NEGRO,  dice:"Otro negro, para que nadie nade solo."},
     {tipo:"cabezon",t:.94, color:NARANJA,dice:"Otro naranja, para darle luz a la casa."},
-    {tipo:"cabezon",t:.98, color:NEGRO,  dice:"Miren cómo se va llenando de vida."},
+    {tipo:"cabezon",t:.98, color:NEGRO,  dice:"Mira cómo se va llenando de vida."},
     {tipo:"cabezon",t:.96, color:NARANJA,manchas:"#1b1e24",dice:"Y el sexto, naranja con manchas negras. Como él no hay otro."}
   ],
-  final: ["Eran dos. Ahora son ocho.","Negros y naranjas, cabezones, como les gustaban.","Y esto es solo una parte de su regalo.","Feliz Navidad. Dalí"],
-  cuidado: ["Antes de soltarlos","Pongan la bolsa cerrada a flotar en la pecera unos 20 minutos.","Después pásenlos con una red, sin echar el agua de la bolsa."]
+  final: ["Eran dos. Ahora son ocho.","Negros y naranjas, cabezones, como te gustaban.","Y esto es solo una parte de tu regalo.","Feliz Navidad. Dalí"],
+  cuidado: ["Antes de soltarlos","Pon la bolsa cerrada a flotar en la pecera unos 20 minutos.","Después pásalos con una red, sin echar el agua de la bolsa."]
 };
 /* ======================= */
 const $=i=>document.getElementById(i), cv=$("c"), g=cv.getContext("2d");
@@ -248,11 +249,14 @@ function cambia(c){if(canto===c)return;canto=c;if(ac&&mus){cola=[];finCanto=ac.c
 $("sonido").onclick=()=>{suena=!suena;vol.gain.value=suena?.5:0;$("sonido").textContent=suena?"Quitar música":"Poner música";$("sonido").setAttribute("aria-pressed",suena)};
 document.addEventListener("visibilitychange",()=>ac&&(document.hidden?ac.suspend():ac.resume()));
 
-function di(l,firma){const e=$("texto");e.classList.add("fuera");setTimeout(()=>{e.replaceChildren(...l.map((x,i)=>{const n=document.createElement(i?"p":"h1");n.textContent=x;if(firma&&i===l.length-1)n.className="firma";return n}));e.classList.remove("fuera");techo=e.offsetTop+e.offsetHeight},380)}
+function tela(){ // muestra de la tela del sillón
+  const col=(x,c)=>[0,1,2].map(i=>{const y=i*44-12;return `<g transform="translate(${x} ${y})" fill="none" stroke="${c}"><path stroke-width="5" d="M-6 -2V8H-15V32H-6V42M6 -2V8H15V32H6V42"/><path stroke-width="1.5" d="M-1.5 -2V12H-9V28H-1.5V42M1.5 -2V12H9V28H1.5V42"/><rect x="-5" y="16" width="10" height="8" fill="${c}" stroke="none"/></g>`}).join("");
+  const d=document.createElement("div");d.className="tela";d.innerHTML=`<svg viewBox="0 0 252 96" role="img" aria-label="Tela con grecas rojas, negras, grises y beige">${"<rect width='252' height='96' fill='#ece5d3'/>"}${["#8d9097","#8e1f2a","#1b1f27","#b5aa86","#8d9097","#8e1f2a","#1b1f27"].map((c,i)=>col(18+i*36,c)).join("")}</svg>`;return d}
+function di(l,firma,muestra){const e=$("texto");e.classList.add("fuera");setTimeout(()=>{e.replaceChildren(...l.map((x,i)=>{const n=document.createElement(i?"p":"h1");n.textContent=x;if(firma&&i===l.length-1)n.className="firma";return n}));if(muestra)e.children[0].after(tela());e.classList.remove("fuera");techo=e.offsetTop+e.offsetHeight},380)}
 const boton=t=>$("accion").textContent=t;
 const espera=ms=>{ocupado=true;setTimeout(()=>ocupado=false,ms)}, HAL=D.pistas.length;
 function sec(t){$("otra").hidden=!t;$("otra").textContent=t||""}
-function pista(){const q=paso<HAL?D.pistas[paso]:D.hallazgo;di(q.slice(0,2));boton(q[2]||"Echar un pez");sec(paso===HAL-1?"Necesitamos más ayuda":paso===HAL?"Antes de soltarlos":"");$("rep").hidden=true}
+function pista(){const q=paso<HAL?D.pistas[paso]:D.hallazgo;di(q.slice(0,2),false,q[3]==="tela");boton(q[2]||"Echar un pez");sec(paso===HAL-1?"Necesito más ayuda":paso===HAL?"Antes de soltarlos":"");$("rep").hidden=true}
 function inicio(){cambia('busca');paso=0;luzMeta=0;comida=[];deCasa();pista()}
 function fin(){cambia('noche');di(D.final,true);boton("Darles de comer");sec("Antes de soltarlos");$("rep").hidden=false}
 function comer(x){const ancho=x==null?W*.38:45,c=x??W/2;ondas.push({x:c,t:.6});for(let i=0;i<8&&comida.length<40;i++)comida.push({x:Math.max(12,Math.min(W-12,c+R(-ancho,ancho))),y:SUP()+R(6,26),f:R(0,6)});plop(300,.12)}
